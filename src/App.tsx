@@ -14,6 +14,7 @@ import { DecisionFrameworkSection } from './components/DecisionFrameworkSection'
 import { InteractiveRiskCalculator } from './components/InteractiveRiskCalculator';
 import { ChapterSummarySection } from './components/ChapterSummarySection';
 import { FooterSection } from './components/FooterSection';
+import { SummaryField, FaqAuthor } from './components/UpgradeSections';
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -55,6 +56,7 @@ export default function App() {
         <article>
           {/* Chapter Main Header with the Single H1 */}
           <HeroChapterHeader />
+          <SummaryField />
 
           {/* Core Concept and 3-Tier Terrain Assessment */}
           <CoreConceptSection />
@@ -78,6 +80,7 @@ export default function App() {
           <DecisionFrameworkSection />
 
           {/* Chapter Summary & Core Safety Mandates */}
+          <FaqAuthor />
           <ChapterSummarySection />
         </article>
       </main>

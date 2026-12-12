@@ -4,7 +4,7 @@ import { CHAPTER_5_DATA } from '../data/terrainRiskCurriculum';
 
 export const DecisionFrameworkSection: React.FC = () => {
   return (
-    <section id="decision-framework" className="py-12 sm:py-16 border-b border-stone-800/80 bg-[#0a0e14]">
+    <section id="decision-framework" className="py-6 sm:py-8 border-b border-stone-800/80 bg-[#0a0e14]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}

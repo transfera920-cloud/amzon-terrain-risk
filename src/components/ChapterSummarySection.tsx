@@ -8,7 +8,7 @@ export const ChapterSummarySection: React.FC = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-6">
           <div className="inline-flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 border border-emerald-700/60 px-3.5 py-1 rounded-full mb-3 shadow-inner">
             <BookOpen className="w-3.5 h-3.5 mr-1" />
             <span>教案結語與整合回顧</span>
@@ -22,7 +22,7 @@ export const ChapterSummarySection: React.FC = () => {
         </div>
 
         {/* 4 Pillars Summary Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           
           {/* Pillar 1: 10 Teaching Units */}
           <div className="p-6 rounded-2xl bg-stone-900/80 border border-stone-800 shadow-xl flex flex-col justify-between">

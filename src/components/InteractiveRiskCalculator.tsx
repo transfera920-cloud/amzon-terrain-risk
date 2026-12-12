@@ -39,7 +39,7 @@ export const InteractiveRiskCalculator: React.FC = () => {
   };
 
   return (
-    <section id="risk-calculator" className="py-12 sm:py-16 border-b border-stone-800/80 bg-[#080c10]">
+    <section id="risk-calculator" className="py-6 sm:py-8 border-b border-stone-800/80 bg-[#080c10]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
