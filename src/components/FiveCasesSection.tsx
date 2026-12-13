@@ -5,8 +5,6 @@ import { CHAPTER_5_DATA, CaseStudy } from '../data/terrainRiskCurriculum';
 export const FiveCasesSection: React.FC = () => {
   const [activeCaseId, setActiveCaseId] = useState<string>(CHAPTER_5_DATA.caseStudies[0].id);
 
-  const activeCase = CHAPTER_5_DATA.caseStudies.find(c => c.id === activeCaseId) || CHAPTER_5_DATA.caseStudies[0];
-
   return (
     <section id="five-cases" className="py-6 sm:py-8 border-b border-stone-800/80 bg-[#080c10]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,99 +49,101 @@ export const FiveCasesSection: React.FC = () => {
         </div>
 
         {/* Active Case Detail Card */}
-        <div className="rounded-2xl bg-stone-900/90 border border-rose-600/30 p-6 sm:p-8 shadow-2xl">
-          
-          {/* Case Header */}
-          <div className="pb-6 border-b border-stone-800/80">
-            <div className="flex items-center space-x-2 text-xs font-mono text-rose-400 font-bold mb-1.5">
-              <span>CASE STUDY FILE</span>
-              <span className="text-stone-600">•</span>
-              <span>情境分析</span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-stone-100 font-serif">
-              {activeCase.title}
-            </h3>
-            <p className="mt-1 text-xs sm:text-sm text-stone-400 flex items-center">
-              <MapPin className="w-3.5 h-3.5 text-stone-500 mr-1.5" />
-              <span>環境情境地點：{activeCase.locationContext}</span>
-            </p>
-          </div>
-
-          {/* Three Key Factors Grid (Formula Breakdown) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+        {CHAPTER_5_DATA.caseStudies.map((activeCase) => (
+          <div key={activeCase.id} hidden={activeCase.id !== activeCaseId} className="rounded-2xl bg-stone-900/90 border border-rose-600/30 p-6 sm:p-8 shadow-2xl">
             
-            {/* Terrain Factor */}
-            <div className="p-4 rounded-xl bg-stone-950/70 border border-stone-800">
-              <div className="flex items-center space-x-1.5 text-xs font-bold text-emerald-400 mb-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span>地形條件（客觀威脅）</span>
+            {/* Case Header */}
+            <div className="pb-6 border-b border-stone-800/80">
+              <div className="flex items-center space-x-2 text-xs font-mono text-rose-400 font-bold mb-1.5">
+                <span>CASE STUDY FILE</span>
+                <span className="text-stone-600">•</span>
+                <span>情境分析</span>
               </div>
-              <p className="text-xs text-stone-300 leading-relaxed">
-                {activeCase.keyFactors.terrain}
+              <h3 className="text-xl sm:text-2xl font-bold text-stone-100 font-serif">
+                {activeCase.title}
+              </h3>
+              <p className="mt-1 text-xs sm:text-sm text-stone-400 flex items-center">
+                <MapPin className="w-3.5 h-3.5 text-stone-500 mr-1.5" />
+                <span>環境情境地點：{activeCase.locationContext}</span>
               </p>
             </div>
 
-            {/* Weather Factor */}
-            <div className="p-4 rounded-xl bg-stone-950/70 border border-stone-800">
-              <div className="flex items-center space-x-1.5 text-xs font-bold text-sky-400 mb-2">
-                <span className="w-2 h-2 rounded-full bg-sky-500"></span>
-                <span>天候變化（加乘催化）</span>
+            {/* Three Key Factors Grid (Formula Breakdown) */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+              
+              {/* Terrain Factor */}
+              <div className="p-4 rounded-xl bg-stone-950/70 border border-stone-800">
+                <div className="flex items-center space-x-1.5 text-xs font-bold text-emerald-400 mb-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>地形條件（客觀威脅）</span>
+                </div>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  {activeCase.keyFactors.terrain}
+                </p>
               </div>
-              <p className="text-xs text-stone-300 leading-relaxed">
-                {activeCase.keyFactors.weather}
-              </p>
+
+              {/* Weather Factor */}
+              <div className="p-4 rounded-xl bg-stone-950/70 border border-stone-800">
+                <div className="flex items-center space-x-1.5 text-xs font-bold text-sky-400 mb-2">
+                  <span className="w-2 h-2 rounded-full bg-sky-500"></span>
+                  <span>天候變化（加乘催化）</span>
+                </div>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  {activeCase.keyFactors.weather}
+                </p>
+              </div>
+
+              {/* Personnel Factor */}
+              <div className="p-4 rounded-xl bg-stone-950/70 border border-stone-800">
+                <div className="flex items-center space-x-1.5 text-xs font-bold text-amber-400 mb-2">
+                  <span className="w-2 h-2 rounded-full bg-amber-500"></span>
+                  <span>人員能力（決策失誤）</span>
+                </div>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  {activeCase.keyFactors.personnel}
+                </p>
+              </div>
+
             </div>
 
-            {/* Personnel Factor */}
-            <div className="p-4 rounded-xl bg-stone-950/70 border border-stone-800">
-              <div className="flex items-center space-x-1.5 text-xs font-bold text-amber-400 mb-2">
-                <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                <span>人員能力（決策失誤）</span>
+            {/* Event Sequence & Root Cause */}
+            <div className="space-y-4 text-xs sm:text-sm">
+              
+              <div className="p-4 rounded-xl bg-stone-950/50 border border-stone-800">
+                <h4 className="font-bold text-stone-200 mb-1.5 flex items-center">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-400 mr-2"></span>
+                  事故經過還原：
+                </h4>
+                <p className="text-stone-300 leading-relaxed">
+                  {activeCase.eventDescription}
+                </p>
               </div>
-              <p className="text-xs text-stone-300 leading-relaxed">
-                {activeCase.keyFactors.personnel}
-              </p>
+
+              <div className="p-4 rounded-xl bg-stone-950/50 border border-stone-800">
+                <h4 className="font-bold text-stone-200 mb-1.5 flex items-center">
+                  <ShieldAlert className="w-4 h-4 text-rose-400 mr-2" />
+                  根本原因分析（Root Cause）：
+                </h4>
+                <p className="text-stone-300 leading-relaxed">
+                  {activeCase.rootCause}
+                </p>
+              </div>
+
+              {/* Decision Lesson Takeaway */}
+              <div className="p-4 sm:p-5 rounded-xl bg-emerald-950/30 border border-emerald-600/40 text-emerald-100">
+                <div className="flex items-center space-x-2 font-bold text-xs sm:text-sm text-emerald-400 mb-1.5">
+                  <Lightbulb className="w-4 h-4" />
+                  <span>關鍵決策啟示與安全警言：</span>
+                </div>
+                <p className="text-xs sm:text-sm leading-relaxed text-emerald-200/95 font-medium">
+                  {activeCase.decisionLesson}
+                </p>
+              </div>
+
             </div>
 
           </div>
-
-          {/* Event Sequence & Root Cause */}
-          <div className="space-y-4 text-xs sm:text-sm">
-            
-            <div className="p-4 rounded-xl bg-stone-950/50 border border-stone-800">
-              <h4 className="font-bold text-stone-200 mb-1.5 flex items-center">
-                <span className="w-1.5 h-1.5 rounded-full bg-rose-400 mr-2"></span>
-                事故經過還原：
-              </h4>
-              <p className="text-stone-300 leading-relaxed">
-                {activeCase.eventDescription}
-              </p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-stone-950/50 border border-stone-800">
-              <h4 className="font-bold text-stone-200 mb-1.5 flex items-center">
-                <ShieldAlert className="w-4 h-4 text-rose-400 mr-2" />
-                根本原因分析（Root Cause）：
-              </h4>
-              <p className="text-stone-300 leading-relaxed">
-                {activeCase.rootCause}
-              </p>
-            </div>
-
-            {/* Decision Lesson Takeaway */}
-            <div className="p-4 sm:p-5 rounded-xl bg-emerald-950/30 border border-emerald-600/40 text-emerald-100">
-              <div className="flex items-center space-x-2 font-bold text-xs sm:text-sm text-emerald-400 mb-1.5">
-                <Lightbulb className="w-4 h-4" />
-                <span>關鍵決策啟示與安全警言：</span>
-              </div>
-              <p className="text-xs sm:text-sm leading-relaxed text-emerald-200/95 font-medium">
-                {activeCase.decisionLesson}
-              </p>
-            </div>
-
-          </div>
-
-        </div>
+        ))}
 
       </div>
     </section>

@@ -171,8 +171,8 @@ export const TeachingUnitsSection: React.FC<TeachingUnitsSectionProps> = ({ font
                 </div>
 
                 {/* Collapsible Detailed Content */}
-                {isExpanded && (
-                  <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-stone-800/80 space-y-6">
+                {/* 一律輸出內容，收合時僅以 CSS 隱藏，讓爬蟲讀得到 */}
+                  <div hidden={!isExpanded} className="px-5 sm:px-6 pb-6 pt-2 border-t border-stone-800/80 space-y-6">
                     
                     {/* Unit Content Sections */}
                     {unit.contentSections.map((section, sIdx) => (
@@ -235,7 +235,6 @@ export const TeachingUnitsSection: React.FC<TeachingUnitsSectionProps> = ({ font
                     </div>
 
                   </div>
-                )}
               </article>
             );
           })}
