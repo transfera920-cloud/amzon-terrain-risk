@@ -1,93 +1,83 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 import React, { useState, useEffect } from 'react';
-import { HeaderNav } from './components/HeaderNav';
-import { HeroChapterHeader } from './components/HeroChapterHeader';
-import { CoreConceptSection } from './components/CoreConceptSection';
-import { TeachingUnitsSection } from './components/TeachingUnitsSection';
-import { SixTerrainTypesSection } from './components/SixTerrainTypesSection';
-import { FiveCasesSection } from './components/FiveCasesSection';
-import { DecisionFrameworkSection } from './components/DecisionFrameworkSection';
-import { InteractiveRiskCalculator } from './components/InteractiveRiskCalculator';
-import { ChapterSummarySection } from './components/ChapterSummarySection';
-import { FooterSection } from './components/FooterSection';
+import { Navigation } from './components/Navigation';
+import { Hero } from './components/Hero';
+import { ContentSections } from './components/ContentSections';
+import { TableOfContents } from './components/TableOfContents';
+import { Footer } from './components/Footer';
 import { SummaryField, FaqAuthor } from './components/UpgradeSections';
 
-export default function App() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [fontSize, setFontSize] = useState<'normal' | 'large' | 'xlarge'>('normal');
+export function App() {
+  const [activeSection, setActiveSection] = useState<string>('s1');
 
-  // Sync route URL if visiting directly or via links
   useEffect(() => {
-    // If on /chapter05/, ensure page canonical state is maintained
-    const path = window.location.pathname;
-    if (path === '/' || path === '/chapter05/') {
-      // Valid routes for this standalone educational publication
-    }
+    const sectionIds = [
+      's1',
+      's2',
+      's3',
+      's4',
+      's5',
+      's6',
+      's7',
+      's8',
+      's9',
+      's10',
+      'takeaways',
+      'chapters',
+    ];
+
+    const observerCallback: IntersectionObserverCallback = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    const observerOptions: IntersectionObserverInit = {
+      root: null,
+      rootMargin: '-20% 0px -60% 0px',
+      threshold: 0,
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
-  const getFontSizeClass = () => {
-    switch (fontSize) {
-      case 'large':
-        return 'text-base sm:text-lg';
-      case 'xlarge':
-        return 'text-lg sm:text-xl';
-      default:
-        return 'text-sm sm:text-base';
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-[#090d12] text-stone-100 flex flex-col selection:bg-emerald-900 selection:text-emerald-100">
-      
-      {/* Semantic Top Header and Navigation */}
-      <HeaderNav
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        fontSize={fontSize}
-        setFontSize={setFontSize}
-      />
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-950">
+      {/* Top Header & Reading Progress */}
+      <Navigation activeId={activeSection} />
 
-      {/* Semantic Main Educational Article Body */}
-      <main className="flex-1 w-full" id="main-content" role="main">
-        <article>
-          {/* Chapter Main Header with the Single H1 */}
-          <HeroChapterHeader />
-          <SummaryField />
+      {/* Hero Section with Sole Page H1 & SVG 01 */}
+      <Hero />
+      <SummaryField />
 
-          {/* Core Concept and 3-Tier Terrain Assessment */}
-          <CoreConceptSection />
+      {/* Main Educational Article Content Area with Desktop Sticky TOC Sidebar */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-8">
+        <div className="lg:grid lg:grid-cols-12 lg:gap-10 items-start">
+          {/* Main Article Body (8 cols on desktop) */}
+          <div className="lg:col-span-8 xl:col-span-9">
+            <ContentSections />
+          </div>
 
-          {/* Ten Complete Teaching Units */}
-          <TeachingUnitsSection 
-            fontSizeClass={getFontSizeClass()} 
-            searchQuery={searchQuery} 
-          />
-
-          {/* Interactive Formula Practice Calculator */}
-          <InteractiveRiskCalculator />
-
-          {/* Six High-Risk Terrain Types Visual Guide */}
-          <SixTerrainTypesSection />
-
-          {/* Five Real Mountaineering Incident Case Studies */}
-          <FiveCasesSection />
-
-          {/* Systematic Decision Framework (O-A-D-A) */}
-          <DecisionFrameworkSection />
-
-          {/* Chapter Summary & Core Safety Mandates */}
-          <FaqAuthor />
-          <ChapterSummarySection />
-        </article>
+          {/* Sticky Table of Contents Sidebar (4 cols on desktop) */}
+          <aside className="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-24">
+            <TableOfContents activeId={activeSection} />
+          </aside>
+        </div>
       </main>
 
-      {/* Semantic Footer with Full Technical & Organization Metadata */}
-      <FooterSection />
-
+      {/* Footer with Organization Branding, Copyright and Disclaimer */}
+      <FaqAuthor />
+      <Footer />
     </div>
   );
 }
+
+export default App;

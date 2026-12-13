@@ -1,6 +1,6 @@
 {
-  "name": "登山地形風險｜山域地形、危險路段與風險判斷",
-  "description": "了解登山地形風險，認識山域地形、危險路段與常見地形變化，建立登山過程中的地形判斷與風險辨識能力。",
+  "name": "第九章 登山風險管理｜風險辨識、評估與控制｜亞馬遜國家山岳協會",
+  "description": "深入探討登山風險管理的核心概念，學習環境、人員、裝備與管理四大風險來源，並運用 FMEA 失效模式與效應分析與瑞士乳酪模型防範山域事故。",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
